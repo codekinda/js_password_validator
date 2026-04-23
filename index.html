@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Password Validator</title>
+  <script src="https://kit.fontawesome.com/a2d9d6a64f.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      width: 320px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 15px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      font-size: 14px;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+      color: #94a3b8;
+      transition: 0.3s;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      transition: all 0.3s ease;
+    }
+
+    li.valid {
+      color: #22c55e;
+    }
+
+    li.valid .icon {
+      background: #22c55e;
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    li.valid .icon i {
+      animation: pop 0.2s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <input type="password" id="password" placeholder="Enter password..." />
+
+  <ul>
+    <li id="length"><span class="icon"><i class="fa-solid fa-check"></i></span> 8+ characters</li>
+    <li id="lower"><span class="icon"><i class="fa-solid fa-check"></i></span> Lowercase</li>
+    <li id="upper"><span class="icon"><i class="fa-solid fa-check"></i></span> Uppercase</li>
+    <li id="number"><span class="icon"><i class="fa-solid fa-check"></i></span> Number</li>
+    <li id="special"><span class="icon"><i class="fa-solid fa-check"></i></span> Special character</li>
+  </ul>
+</div>
+
+<script>
+  const password = document.getElementById("password");
+
+  const rules = {
+    length: v => v.length >= 8,
+    lower: v => /[a-z]/.test(v),
+    upper: v => /[A-Z]/.test(v),
+    number: v => /\d/.test(v),
+    special: v => /[^A-Za-z0-9]/.test(v)
+  };
+
+  password.addEventListener("input", e => {
+    const val = e.target.value;
+
+    Object.entries(rules).forEach(([key, test]) => {
+      document.getElementById(key)
+        .classList.toggle("valid", test(val));
+    });
+  });
+</script>
+
+</body>
+</html>
